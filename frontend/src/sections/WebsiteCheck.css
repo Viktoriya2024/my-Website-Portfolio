@@ -1,0 +1,84 @@
+.website-check__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+  padding: clamp(2rem, 1rem + 4vw, 4.5rem);
+  border-radius: var(--radius-xl);
+  background: var(--color-accent);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Large soft slash echoing the logo */
+.website-check__panel::before {
+  content: "";
+  position: absolute;
+  right: 38%;
+  top: -20%;
+  width: 70px;
+  height: 140%;
+  background: rgba(255, 255, 255, 0.22);
+  transform: rotate(18deg);
+  border-radius: 40px;
+  pointer-events: none;
+}
+
+.website-check__copy {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.website-check__copy .eyebrow::after {
+  background: var(--color-text);
+}
+
+.website-check__copy h2 {
+  font-size: var(--text-h2);
+}
+
+.website-check__copy > p:not(.eyebrow) {
+  font-size: var(--text-lg);
+  max-width: 48ch;
+}
+
+.website-check__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.website-check__points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.5);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.website-check__form {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  box-shadow: var(--shadow-lg);
+}
+
+.website-check__note {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .website-check__panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,123 @@
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  transition:
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.plan:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.plan--featured {
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.plan--monthly {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+  box-shadow: none;
+}
+
+.plan__name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.plan__tagline {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  min-height: 2.9em;
+  line-height: 1.45;
+}
+
+.plan__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  padding-block: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.plan__price strong {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 1.8rem + 1vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.plan__price span {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.plan__features {
+  font-size: 0.92rem;
+  margin-block: var(--space-3) var(--space-5);
+  flex-grow: 1;
+}
+
+.pricing__note {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+}
+
+.pricing__note h3 {
+  font-size: var(--text-base);
+  font-weight: 800;
+  margin-bottom: var(--space-2);
+}
+
+.pricing__note p {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.pricing__note p + p {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 1100px) {
+  .pricing__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 820px;
+    margin-inline: auto;
+    row-gap: var(--space-6);
+  }
+}
+
+@media (max-width: 620px) {
+  .pricing__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Recommended plan first on phones */
+  .plan--featured {
+    order: -1;
+  }
+
+  .pricing__note {
+    flex-direction: column;
+  }
+}
